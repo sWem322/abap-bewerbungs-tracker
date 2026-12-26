@@ -1,34 +1,83 @@
 # Bewerbungs-Tracker
 
-Eine Anwendung zur Verwaltung von Bewerbungen: Geschäftsregeln in ABAP (Sprachversion Cloud), Oberfläche mit Fiori elements.
+Eine Anwendung zur Verwaltung von Bewerbungen: Geschäftsregeln in ABAP, Oberfläche mit Fiori elements.
+Sie läuft mit Node.js auf einem normalen PC, ganz ohne SAP-System.
 
-[English version](README.md)
+[English version](README.md) · [Ausprobieren](#in-zwei-minuten-ausprobieren) · [Architektur](#architektur) · [Tests](#tests)
 
-> **Projektstand:** Die ABAP-Klassen und ein Fiori-Prototyp mit Beispieldaten laufen lokal.
-> Datenbanktabellen, CDS-Views und das RAP-Business-Objekt sind geplant, aber noch nicht umgesetzt.
-> Der Code wurde bisher in keinem SAP-System aktiviert.
+![Liste der Bewerbungen mit farbigem Status](docs/screenshots/list.jpg)
 
-![Liste der Bewerbungen](docs/screenshots/list.jpg)
+## Projektstand
+
+Das Projekt ist ein lauffähiger Prototyp, keine fertige RAP-Anwendung. Die Regeln sind echtes ABAP, das Backend ist simuliert.
+
+| Bestandteil | Stand |
+| --- | --- |
+| Statusmodell, Eingabeprüfungen und Meldungen in ABAP | Fertig, mit 57 ABAP-Unit-Tests |
+| Fiori-elements-App mit OData-V4-Metadaten und Annotationen | Fertig, von Hand geschrieben |
+| Backend mit Entwürfen, Nummernvergabe und Datenhaltung | Durch einen lokalen Mock-Service simuliert |
+| Tabellen, CDS-Views, RAP-Business-Objekt, Berechtigungen | Geplant |
+| Aktivierung und ATC-Prüfung in einem SAP-System | Steht noch aus |
 
 ## Funktionen
 
-- Verwaltet Bewerbungen, Gespräche und Firmen an einem Ort
-- Führt jede Bewerbung durch feste Status, vom Entwurf bis zum Angebot oder zur Absage
-- Bietet nur die Aktionen an, die im aktuellen Status erlaubt sind
-- Prüft die Eingaben und zeigt Fehler direkt am Feld an
-- Speichert unfertige Eingaben als Entwurf
+- Bewerbungen, Gespräche und Firmen an einem Ort
+- Fester Ablauf vom Entwurf bis zum Angebot oder zur Absage
+- Schaltflächen sind nur aktiv, wenn der aktuelle Status die Aktion erlaubt
+- Fehler erscheinen direkt am Feld, die Texte stammen aus einer ABAP-Nachrichtenklasse
+- Unfertige Eingaben bleiben als Entwurf erhalten
 
-Alle Firmen, Kontakte und Bewerbungen in diesem Repository sind erfunden.
-
-| Bewerbung | Einladung |
+| Bewerbung | Dialog „Einladen“ |
 | --- | --- |
-| ![Seite einer Bewerbung](docs/screenshots/application.jpg) | ![Dialog für eine Einladung](docs/screenshots/invite.jpg) |
+| ![Seite einer Bewerbung mit Status und Aktionen](docs/screenshots/application.jpg) | ![Dialog mit Datum, Uhrzeit, Art und Gesprächspartner](docs/screenshots/invite.jpg) |
 
-| Fehler am Feld | Abgelehnte Aktion |
+| Fehlende Stellenbezeichnung | Angebot ohne positives Gespräch |
 | --- | --- |
-| ![Fehlende Stellenbezeichnung](docs/screenshots/validation.jpg) | ![Angebot ohne positives Gespräch](docs/screenshots/offer-too-early.jpg) |
+| ![Fehlermeldung am leeren Feld](docs/screenshots/validation.jpg) | ![Fehlermeldung bei zu frühem Angebot](docs/screenshots/offer-too-early.jpg) |
 
-## Statusmodell
+Alle Firmen, Kontakte und Bewerbungen sind erfunden.
+
+## In zwei Minuten ausprobieren
+
+Benötigt werden [Node.js](https://nodejs.org) 24, Git und eine Internetverbindung, weil SAPUI5 von der SAP-Website geladen wird.
+
+```
+npm ci
+npm start
+```
+
+Die App öffnet sich unter `http://localhost:8080/index.html`.
+
+1. **Anlegen** wählen, eine Firma auswählen, **Stelle** leer lassen und speichern. Das Feld wird rot markiert.
+2. Eine Stelle eintragen, speichern und **Bewerben** wählen. Ein Datum in der Zukunft wird abgelehnt.
+3. **Einladen** wählen, Datum und Art eingeben, danach **Angebot** wählen. Das Angebot wird abgelehnt, weil noch kein Gespräch positiv war.
+4. **Bearbeiten** wählen, das Ergebnis des Gesprächs auf **Positiv** setzen und speichern. Jetzt funktioniert **Angebot**, und die Bewerbung ist gesperrt.
+
+Änderungen gehen verloren, sobald der Server beendet wird.
+
+## Architektur
+
+```mermaid
+flowchart TB
+    UI["Fiori-elements-App"] -->|OData V4| MOCK["Lokaler Mock-Service (Node.js)"]
+    MOCK --> STATUS["ZCL_YM_APPL_STATUS<br/>Statusmodell"]
+    MOCK --> RULES["ZCL_YM_APPL_RULES<br/>Eingabeprüfungen"]
+    MOCK --> MSG["ZYM_BEWERBUNG<br/>Meldungstexte"]
+```
+
+Der [abaplint-Transpiler](https://github.com/abaplint/transpiler) übersetzt die ABAP-Klassen in JavaScript.
+Der Mock-Service ruft diese Klassen auf. Statusregeln und Eingabeprüfungen sind deshalb nicht doppelt programmiert.
+In einem SAP-System soll ein RAP-Business-Objekt den Mock-Service ablösen und dieselben Klassen aufrufen.
+
+| Ordner | Inhalt |
+| --- | --- |
+| `src` | ABAP-Klassen, Unit-Tests und Meldungen im abapGit-Format |
+| `app/webapp` | Fiori-elements-App, Metadaten, Annotationen und Beispieldaten |
+| `app/server` | Verbindung zwischen Mock-Service und ABAP-Klassen |
+| `app/test` | Tests des Service |
+| `docs` | Screenshots und [Änderungen an der Spezifikation](docs/model-changes.md) (englisch) |
+
+## Fachliche Regeln
 
 ```mermaid
 stateDiagram-v2
@@ -53,59 +102,37 @@ stateDiagram-v2
     W --> [*]
 ```
 
-## Fachliche Regeln
-
 - Firma und Stellenbezeichnung sind Pflichtangaben.
 - Das Bewerbungsdatum kann nachgetragen werden, darf aber nicht in der Zukunft liegen.
-- Ein Gespräch braucht Datum und Art. Es kann nicht vor der Bewerbung stattfinden.
+- Ein Gespräch braucht Datum und Art und kann nicht vor der Bewerbung stattfinden.
 - Liegt ein Gesprächsdatum in der Vergangenheit, erscheint nur eine Warnung.
-- Ein Angebot ist erst nach einem positiven Gespräch möglich.
-- Nur Entwürfe lassen sich löschen. Bewerbungen mit dem Status „Angebot“, „Abgesagt“ oder „Nicht weiterverfolgt“ sind nicht mehr änderbar.
+- Ein Angebot setzt mindestens ein positives Gespräch voraus.
+- Nur Entwürfe lassen sich löschen. Bewerbungen mit einem Endstatus sind nicht mehr änderbar.
 
-## Architektur
+## Ein Blick in den ABAP-Code
 
-```mermaid
-flowchart TB
-    UI["Fiori-elements-App"] -->|OData V4| MOCK["Lokaler Mock-Service (Node.js)"]
-    MOCK --> STATUS["ZCL_YM_APPL_STATUS<br/>Statusmodell"]
-    MOCK --> RULES["ZCL_YM_APPL_RULES<br/>Eingabeprüfungen"]
-    MOCK --> MSG["ZYM_BEWERBUNG<br/>Meldungstexte"]
+Alle Übergänge stehen in einer Tabelle. Fehlt dort eine Aktion, löst die Klasse eine Ausnahme aus:
+
+```abap
+METHOD get_next_status.
+  READ TABLE transitions INTO DATA(transition)
+    WITH TABLE KEY status = status
+                   action = action.
+  IF sy-subrc <> 0.
+    RAISE EXCEPTION NEW zcx_ym_invalid_transition( status = status
+                                                   action = action ).
+  ENDIF.
+  result = transition-next_status.
+ENDMETHOD.
 ```
 
-Der Mock-Service ersetzt das SAP-System. Er simuliert Entwürfe, Nummernvergabe und Datenhaltung.
-Statusregeln und Eingabeprüfungen sind dort nicht ein zweites Mal programmiert: Der Service ruft die ABAP-Klassen auf,
-die der [abaplint-Transpiler](https://github.com/abaplint/transpiler) in JavaScript übersetzt.
-In einem SAP-System soll ein RAP-Business-Objekt den Mock-Service ablösen und dieselben Klassen verwenden.
-
-| Ordner | Inhalt |
+| Entscheidung | Grund |
 | --- | --- |
-| `src` | ABAP-Klassen, Unit-Tests und Meldungen im abapGit-Format |
-| `app/webapp` | Fiori-elements-App mit Metadaten, Annotationen und Beispieldaten |
-| `app/server` | Verbindung zwischen Mock-Service und ABAP-Klassen |
-| `app/test` | Tests des Service |
-| `docs` | Screenshots und [Änderungen an der Spezifikation](docs/model-changes.md) (englisch) |
-
-## Technische Schwerpunkte
-
-| Was | Warum |
-| --- | --- |
-| Eine Klasse für das Statusmodell | Schaltflächen und Aktionen richten sich nach derselben Übergangstabelle |
-| Regeln ohne Datenbankzugriff und Systemdatum | Jede Regel lässt sich mit festen Datumswerten und ohne Testdaten prüfen |
-| Eigene Ausnahmeklasse für unerlaubte Übergänge | Der Aufrufer erfährt, welche Aktion in welchem Status gescheitert ist |
+| Eine Klasse für alle Übergänge | Schaltflächen und Aktionen folgen immer denselben Regeln |
+| Kein Datenbankzugriff und kein Systemdatum in den Regeln | Jede Regel lässt sich mit festen Datumswerten testen |
+| Eigene Ausnahmeklasse | Der Aufrufer erfährt, welche Aktion in welchem Status gescheitert ist |
 | Texte in einer Nachrichtenklasse | Meldungen stehen nicht im Code und sind übersetzbar |
-| Aktionen mit Parametern | Datum und Gesprächsdetails werden in einem Dialog abgefragt |
-| Prüfungen im Service, nicht nur in der Oberfläche | Eine direkte Anfrage kann eine gesperrte Schaltfläche nicht umgehen |
-
-## Lokal starten
-
-Benötigt werden [Node.js](https://nodejs.org) 24, Git und eine Internetverbindung. Ein SAP-System ist nicht erforderlich.
-
-```
-npm ci
-npm start
-```
-
-Die App öffnet sich unter `http://localhost:8080/index.html`. Änderungen gehen verloren, sobald der Server beendet wird.
+| Prüfungen im Service und in der Oberfläche | Eine direkte Anfrage kann eine gesperrte Schaltfläche nicht umgehen |
 
 ## Tests
 
@@ -113,36 +140,26 @@ Die App öffnet sich unter `http://localhost:8080/index.html`. Änderungen gehen
 npm test
 ```
 
-Der Befehl führt drei Prüfungen aus. GitHub Actions startet denselben Befehl nach jedem Push auf `main`.
+| Prüfung | Umfang |
+| --- | --- |
+| abaplint | Statische Codeanalyse für die Sprachversion ABAP Cloud |
+| ABAP Unit | 57 Tests für Statusmodell und Eingabeprüfungen |
+| Service-Tests | 13 Tests, darunter der vollständige Weg vom Entwurf bis zum Angebot |
 
-1. Statische Codeanalyse mit abaplint
-2. 57 ABAP-Unit-Tests für Statusmodell und Eingabeprüfungen
-3. 13 Tests des Service, darunter der Weg vom Entwurf bis zum Angebot
-
-## Grenzen
-
-- Der Transpiler ersetzt kein SAP-System. Aktivierung und Prüfung mit dem ABAP Test Cockpit (ATC) stehen noch aus.
-- Metadaten und Annotationen sind von Hand geschrieben. Mit RAP werden sie aus CDS-Views erzeugt.
-- Berechtigungen sind nicht Teil des Prototyps.
-- Firmen lassen sich auswählen, eine Seite zur Pflege fehlt noch.
-
-## Nächste Schritte
-
-1. Tabellen, CDS-Views und das RAP-Business-Objekt mit Draft
-2. Berechtigungen und eine Seite für Firmen
-3. OData-V4-Service in einem SAP-System statt des Mock-Service
+Ein [GitHub-Actions-Workflow](.github/workflows/test.yml) führt denselben Befehl bei jedem Push auf `main` und bei jedem Pull Request aus.
 
 ## Erkenntnisse
 
 - Geschäftsregeln in eigenen Klassen lassen sich früh testen, auch ohne SAP-System.
 - Ein Pflichtfeld ist in der Oberfläche nur eine Markierung. Auch der Service muss es prüfen.
 - Eine gesperrte Schaltfläche schützt die Daten nicht. Auch der Service muss die Anfrage ablehnen.
-- Tests mit festen Datumswerten sind zuverlässig, Tests mit dem Systemdatum nicht.
 
-## Autor
+## Nächste Schritte
 
-Yehor Miller
+1. Tabellen, CDS-Views und ein RAP-Business-Objekt mit Draft
+2. Berechtigungen und eine Seite zur Pflege von Firmen
+3. OData-V4-Service in einem SAP-System statt des Mock-Service
 
-## Lizenz
+## Autor und Lizenz
 
-[MIT](LICENSE)
+Yehor Miller · [MIT-Lizenz](LICENSE)
