@@ -1,83 +1,83 @@
 # Bewerbungs-Tracker
 
-A job application tracker with business rules in ABAP and a Fiori elements user interface.
-It runs on a normal PC with Node.js, without an SAP system.
+Eine Anwendung zur Verwaltung von Bewerbungen: Geschäftsregeln in ABAP, Oberfläche mit Fiori elements.
+Sie läuft mit Node.js auf einem normalen PC, ganz ohne SAP-System.
 
-[Deutsche Version](README.de.md) · [Try it](#try-it-in-two-minutes) · [Architecture](#architecture) · [Tests](#tests)
+[Ausprobieren](#in-zwei-minuten-ausprobieren) · [Architektur](#architektur) · [Tests](#tests)
 
-![List of applications with coloured statuses](docs/screenshots/list.jpg)
+![Liste der Bewerbungen mit farbigem Status](docs/screenshots/list.jpg)
 
-## Project status
+## Projektstand
 
-This is a working prototype, not a finished RAP application. The rules are real ABAP, the backend is simulated.
+Das Projekt ist ein lauffähiger Prototyp, keine fertige RAP-Anwendung. Die Regeln sind echtes ABAP, das Backend ist simuliert.
 
-| Part | Status |
+| Bestandteil | Stand |
 | --- | --- |
-| Status model, input checks and messages in ABAP | Done, with 57 ABAP Unit tests |
-| Fiori elements app with OData V4 metadata and annotations | Done, written by hand |
-| Backend with drafts, numbering and storage | Simulated by a local mock service |
-| Tables, CDS views, RAP business object, authorizations | Planned |
-| Activation and ATC check in an SAP system | Not done yet |
+| Statusmodell, Eingabeprüfungen und Meldungen in ABAP | Fertig, mit 57 ABAP-Unit-Tests |
+| Fiori-elements-App mit OData-V4-Metadaten und Annotationen | Fertig, von Hand geschrieben |
+| Backend mit Entwürfen, Nummernvergabe und Datenhaltung | Durch einen lokalen Mock-Service simuliert |
+| Tabellen, CDS-Views, RAP-Business-Objekt, Berechtigungen | Geplant |
+| Aktivierung und ATC-Prüfung in einem SAP-System | Steht noch aus |
 
-## Features
+## Funktionen
 
-- Applications, interviews and companies in one place
-- A fixed path from draft to offer or rejection
-- Buttons are active only if the current status allows the action
-- Errors appear directly at the field, with texts from an ABAP message class
-- Unfinished input is kept as a draft
+- Bewerbungen, Gespräche und Firmen an einem Ort
+- Fester Ablauf vom Entwurf bis zum Angebot oder zur Absage
+- Schaltflächen sind nur aktiv, wenn der aktuelle Status die Aktion erlaubt
+- Fehler erscheinen direkt am Feld, die Texte stammen aus einer ABAP-Nachrichtenklasse
+- Unfertige Eingaben bleiben als Entwurf erhalten
 
-| Application | Invitation dialog |
+| Bewerbung | Dialog „Einladen“ |
 | --- | --- |
-| ![Application page with status and actions](docs/screenshots/application.jpg) | ![Dialog with date, time, type and interviewer](docs/screenshots/invite.jpg) |
+| ![Seite einer Bewerbung mit Status und Aktionen](docs/screenshots/application.jpg) | ![Dialog mit Datum, Uhrzeit, Art und Gesprächspartner](docs/screenshots/invite.jpg) |
 
-| Missing job title | Offer without a positive interview |
+| Fehlende Stellenbezeichnung | Angebot ohne positives Gespräch |
 | --- | --- |
-| ![Error message at the empty field](docs/screenshots/validation.jpg) | ![Error message for an offer that is too early](docs/screenshots/offer-too-early.jpg) |
+| ![Fehlermeldung am leeren Feld](docs/screenshots/validation.jpg) | ![Fehlermeldung bei zu frühem Angebot](docs/screenshots/offer-too-early.jpg) |
 
-All companies, contacts and applications are fictional. The user interface is in German.
+Alle Firmen, Kontakte und Bewerbungen sind erfunden.
 
-## Try it in two minutes
+## In zwei Minuten ausprobieren
 
-You need [Node.js](https://nodejs.org) 24, Git and an internet connection, because SAPUI5 is loaded from the SAP website.
+Benötigt werden [Node.js](https://nodejs.org) 24, Git und eine Internetverbindung, weil SAPUI5 von der SAP-Website geladen wird.
 
 ```
 npm ci
 npm start
 ```
 
-The app opens at `http://localhost:8080/index.html`.
+Die App öffnet sich unter `http://localhost:8080/index.html`.
 
-1. Choose **Anlegen**, select a company, leave **Stelle** empty and save. The field turns red.
-2. Enter a job title, save and choose **Bewerben**. A date in the future is rejected.
-3. Choose **Einladen**, enter a date and a type, then choose **Angebot**. The offer is refused because no interview was positive.
-4. Choose **Bearbeiten**, set the interview result to **Positiv** and save. Now **Angebot** works and the application is locked.
+1. **Anlegen** wählen, eine Firma auswählen, **Stelle** leer lassen und speichern. Das Feld wird rot markiert.
+2. Eine Stelle eintragen, speichern und **Bewerben** wählen. Ein Datum in der Zukunft wird abgelehnt.
+3. **Einladen** wählen, Datum und Art eingeben, danach **Angebot** wählen. Das Angebot wird abgelehnt, weil noch kein Gespräch positiv war.
+4. **Bearbeiten** wählen, das Ergebnis des Gesprächs auf **Positiv** setzen und speichern. Jetzt funktioniert **Angebot**, und die Bewerbung ist gesperrt.
 
-Changes are lost when the server stops.
+Änderungen gehen verloren, sobald der Server beendet wird.
 
-## Architecture
+## Architektur
 
 ```mermaid
 flowchart TB
-    UI["Fiori elements app"] -->|OData V4| MOCK["Local mock service (Node.js)"]
-    MOCK --> STATUS["ZCL_YM_APPL_STATUS<br/>status model"]
-    MOCK --> RULES["ZCL_YM_APPL_RULES<br/>input checks"]
-    MOCK --> MSG["ZYM_BEWERBUNG<br/>message texts"]
+    UI["Fiori-elements-App"] -->|OData V4| MOCK["Lokaler Mock-Service (Node.js)"]
+    MOCK --> STATUS["ZCL_YM_APPL_STATUS<br/>Statusmodell"]
+    MOCK --> RULES["ZCL_YM_APPL_RULES<br/>Eingabeprüfungen"]
+    MOCK --> MSG["ZYM_BEWERBUNG<br/>Meldungstexte"]
 ```
 
-The [abaplint transpiler](https://github.com/abaplint/transpiler) converts the ABAP classes to JavaScript.
-The mock service calls these classes, so the status rules and input checks are not written a second time.
-In an SAP system, a RAP business object is planned to replace the mock service and to call the same classes.
+Der [abaplint-Transpiler](https://github.com/abaplint/transpiler) übersetzt die ABAP-Klassen in JavaScript.
+Der Mock-Service ruft diese Klassen auf. Statusregeln und Eingabeprüfungen sind deshalb nicht doppelt programmiert.
+In einem SAP-System soll ein RAP-Business-Objekt den Mock-Service ablösen und dieselben Klassen aufrufen.
 
-| Folder | Content |
+| Ordner | Inhalt |
 | --- | --- |
-| `src` | ABAP classes, unit tests and messages in abapGit format |
-| `app/webapp` | Fiori elements app, metadata, annotations and demo data |
-| `app/server` | Connection between the mock service and the ABAP classes |
-| `app/test` | Tests of the service |
-| `docs` | Screenshots and [changes to the specification](docs/model-changes.md) |
+| `src` | ABAP-Klassen, Unit-Tests und Meldungen im abapGit-Format |
+| `app/webapp` | Fiori-elements-App, Metadaten, Annotationen und Beispieldaten |
+| `app/server` | Verbindung zwischen Mock-Service und ABAP-Klassen |
+| `app/test` | Tests des Service |
+| `docs` | Screenshots und [Änderungen an der Spezifikation](docs/model-changes.md) (englisch) |
 
-## Business rules
+## Fachliche Regeln
 
 ```mermaid
 stateDiagram-v2
@@ -88,30 +88,30 @@ stateDiagram-v2
     state "Abgesagt (R)" as R
     state "Nicht weiterverfolgt (W)" as W
     [*] --> D
-    D --> S: submit
-    D --> W: withdraw
-    S --> I: invite
-    S --> R: reject
-    S --> W: withdraw
-    I --> I: invite
-    I --> O: offer
-    I --> R: reject
-    I --> W: withdraw
+    D --> S: Bewerben
+    D --> W: Nicht weiterverfolgen
+    S --> I: Einladen
+    S --> R: Absagen
+    S --> W: Nicht weiterverfolgen
+    I --> I: Einladen
+    I --> O: Angebot
+    I --> R: Absagen
+    I --> W: Nicht weiterverfolgen
     O --> [*]
     R --> [*]
     W --> [*]
 ```
 
-- Company and job title are mandatory.
-- The application date can be entered later, but must not be in the future.
-- An interview needs a date and a type and cannot take place before the application.
-- An interview date in the past only causes a warning.
-- An offer needs at least one positive interview.
-- Only drafts can be deleted. Applications with a final status can no longer be changed.
+- Firma und Stellenbezeichnung sind Pflichtangaben.
+- Das Bewerbungsdatum kann nachgetragen werden, darf aber nicht in der Zukunft liegen.
+- Ein Gespräch braucht Datum und Art und kann nicht vor der Bewerbung stattfinden.
+- Liegt ein Gesprächsdatum in der Vergangenheit, erscheint nur eine Warnung.
+- Ein Angebot setzt mindestens ein positives Gespräch voraus.
+- Nur Entwürfe lassen sich löschen. Bewerbungen mit einem Endstatus sind nicht mehr änderbar.
 
-## A look at the ABAP code
+## Ein Blick in den ABAP-Code
 
-All transitions are in one table. If an action is not in it, the class raises an exception:
+Alle Übergänge stehen in einer Tabelle. Fehlt dort eine Aktion, löst die Klasse eine Ausnahme aus:
 
 ```abap
 METHOD get_next_status.
@@ -126,13 +126,13 @@ METHOD get_next_status.
 ENDMETHOD.
 ```
 
-| Decision | Reason |
+| Entscheidung | Grund |
 | --- | --- |
-| One class for all transitions | Buttons and actions always follow the same rules |
-| No database access and no system date in the rules | Every rule can be tested with fixed dates |
-| Own exception class | The caller learns which action failed in which status |
-| Texts in a message class | Messages are not in the code and can be translated |
-| Checks in the service as well as in the user interface | A direct request cannot bypass a disabled button |
+| Eine Klasse für alle Übergänge | Schaltflächen und Aktionen folgen immer denselben Regeln |
+| Kein Datenbankzugriff und kein Systemdatum in den Regeln | Jede Regel lässt sich mit festen Datumswerten testen |
+| Eigene Ausnahmeklasse | Der Aufrufer erfährt, welche Aktion in welchem Status gescheitert ist |
+| Texte in einer Nachrichtenklasse | Meldungen stehen nicht im Code und sind übersetzbar |
+| Prüfungen im Service und in der Oberfläche | Eine direkte Anfrage kann eine gesperrte Schaltfläche nicht umgehen |
 
 ## Tests
 
@@ -140,26 +140,26 @@ ENDMETHOD.
 npm test
 ```
 
-| Check | Scope |
+| Prüfung | Umfang |
 | --- | --- |
-| abaplint | Static code analysis for the language version ABAP Cloud |
-| ABAP Unit | 57 tests for the status model and the input checks |
-| Service tests | 13 tests, including the complete way from draft to offer |
+| abaplint | Statische Codeanalyse für die Sprachversion ABAP Cloud |
+| ABAP Unit | 57 Tests für Statusmodell und Eingabeprüfungen |
+| Service-Tests | 13 Tests, darunter der vollständige Weg vom Entwurf bis zum Angebot |
 
-A [GitHub Actions workflow](.github/workflows/test.yml) runs the same command for every push to `main` and every pull request.
+Ein [GitHub-Actions-Workflow](.github/workflows/test.yml) führt denselben Befehl bei jedem Push auf `main` und bei jedem Pull Request aus.
 
-## Lessons learned
+## Erkenntnisse
 
-- Business rules in separate classes can be tested early, even without an SAP system.
-- A mandatory field in the user interface is only a mark. The service has to check it as well.
-- A disabled button does not protect the data. The service has to reject the request too.
+- Geschäftsregeln in eigenen Klassen lassen sich früh testen, auch ohne SAP-System.
+- Ein Pflichtfeld ist in der Oberfläche nur eine Markierung. Auch der Service muss es prüfen.
+- Eine gesperrte Schaltfläche schützt die Daten nicht. Auch der Service muss die Anfrage ablehnen.
 
-## Next steps
+## Nächste Schritte
 
-1. Tables, CDS views and a RAP business object with draft
-2. Authorizations and a page to maintain companies
-3. OData V4 service in an SAP system instead of the mock service
+1. Tabellen, CDS-Views und ein RAP-Business-Objekt mit Draft
+2. Berechtigungen und eine Seite zur Pflege von Firmen
+3. OData-V4-Service in einem SAP-System statt des Mock-Service
 
-## Author and license
+## Autor und Lizenz
 
-Yehor Miller · [MIT License](LICENSE)
+Yehor Miller · [MIT-Lizenz](LICENSE)
