@@ -1,5 +1,7 @@
 # Bewerbungs-Tracker
 
+[![Tests](https://github.com/sWem322/abap-bewerbungs-tracker/actions/workflows/test.yml/badge.svg)](https://github.com/sWem322/abap-bewerbungs-tracker/actions/workflows/test.yml)
+
 Eine Anwendung zur Verwaltung von Bewerbungen: Geschäftsregeln in ABAP, Oberfläche mit Fiori elements.
 Sie läuft mit Node.js auf einem normalen PC, ganz ohne SAP-System.
 
@@ -42,6 +44,8 @@ Alle Firmen, Kontakte und Bewerbungen sind erfunden.
 Benötigt werden [Node.js](https://nodejs.org) 24, Git und eine Internetverbindung, weil SAPUI5 von der SAP-Website geladen wird.
 
 ```
+git clone https://github.com/sWem322/abap-bewerbungs-tracker.git
+cd abap-bewerbungs-tracker
 npm ci
 npm start
 ```
