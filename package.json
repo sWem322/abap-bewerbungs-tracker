@@ -8,11 +8,16 @@
     "lint": "abaplint",
     "build": "abap_transpile",
     "unit": "npm run build && node output/index.mjs",
-    "test": "npm run lint && npm run unit"
+    "test": "npm run lint && npm run unit && node --test app/test/service.test.js",
+    "start": "npm run build && ui5 serve --port 8080 --open index.html",
+    "start:server": "npm run build && ui5 serve --port 8080",
+    "test:app": "npm run build && node --test app/test/service.test.js"
   },
   "devDependencies": {
     "@abaplint/cli": "2.120.154",
     "@abaplint/runtime": "2.15.6",
-    "@abaplint/transpiler-cli": "2.15.6"
+    "@abaplint/transpiler-cli": "2.15.6",
+    "@sap-ux/ui5-middleware-fe-mockserver": "2.4.20",
+    "@ui5/cli": "4.1.0"
   }
 }

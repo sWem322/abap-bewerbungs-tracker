@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bewerbungs-Tracker</title>
+    <style>
+        html, body, body > div, #container, #container-uiarea { height: 100%; }
+    </style>
+    <script
+        id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/1.148.15/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-language="de"
+        data-sap-ui-resource-roots='{"ym.bewerbung": "./"}'
+        data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
+        data-sap-ui-compat-version="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-frame-options="trusted"
+    ></script>
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content">
+    <div
+        id="container"
+        data-sap-ui-component
+        data-name="ym.bewerbung"
+        data-id="container"
+        data-settings='{"id": "ym.bewerbung"}'
+        data-handle-validation="true"
+        data-height="100%"
+    ></div>
+</body>
+</html>

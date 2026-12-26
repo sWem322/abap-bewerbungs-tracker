@@ -1,0 +1,30 @@
+specVersion: "4.0"
+metadata:
+  name: abap-bewerbungs-tracker
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: app/webapp
+server:
+  customMiddleware:
+    # Loads the transpiled ABAP classes, must run before the mock server reads its data
+    - name: abap-core
+      beforeMiddleware: csp
+    - name: sap-fe-mockserver
+      afterMiddleware: compression
+      configuration:
+        watch: true
+        services:
+          - urlPath: /sap/opu/odata4/sap/zym_ui_bewerbung_o4/srvd/sap/zym_ui_bewerbung/0001
+            metadataPath: ./app/webapp/localService/metadata.xml
+            mockdataPath: ./app/webapp/localService/data
+            generateMockData: false
+---
+specVersion: "4.0"
+kind: extension
+type: server-middleware
+metadata:
+  name: abap-core
+middleware:
+  path: app/server/middleware.js

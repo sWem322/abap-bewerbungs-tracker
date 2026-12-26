@@ -1,0 +1,62 @@
+[
+  {
+    "InterviewUUID": "b0000000-0000-4000-8000-000000000001",
+    "ApplUUID": "a0000000-0000-4000-8000-000000000001",
+    "RoundNo": 1,
+    "daysAgo": 48,
+    "InterviewTime": "10:00:00",
+    "InterviewType": "P",
+    "Interviewer": "Erika Mustermann",
+    "Result": "P"
+  },
+  {
+    "InterviewUUID": "b0000000-0000-4000-8000-000000000002",
+    "ApplUUID": "a0000000-0000-4000-8000-000000000001",
+    "RoundNo": 2,
+    "daysAgo": 34,
+    "InterviewTime": "14:00:00",
+    "InterviewType": "O",
+    "Interviewer": "Max Mustermann",
+    "Result": "P"
+  },
+  {
+    "InterviewUUID": "b0000000-0000-4000-8000-000000000003",
+    "ApplUUID": "a0000000-0000-4000-8000-000000000002",
+    "RoundNo": 1,
+    "daysAgo": 15,
+    "InterviewTime": "09:30:00",
+    "InterviewType": "V",
+    "Interviewer": "Max Mustermann",
+    "Result": "P"
+  },
+  {
+    "InterviewUUID": "b0000000-0000-4000-8000-000000000004",
+    "ApplUUID": "a0000000-0000-4000-8000-000000000002",
+    "RoundNo": 2,
+    "daysAgo": -4,
+    "InterviewTime": "13:00:00",
+    "InterviewType": "T",
+    "Interviewer": "Max Mustermann",
+    "Result": "O"
+  },
+  {
+    "InterviewUUID": "b0000000-0000-4000-8000-000000000005",
+    "ApplUUID": "a0000000-0000-4000-8000-000000000003",
+    "RoundNo": 1,
+    "daysAgo": -2,
+    "InterviewTime": "11:00:00",
+    "InterviewType": "V",
+    "Interviewer": "Erika Mustermann",
+    "Result": "O"
+  },
+  {
+    "InterviewUUID": "b0000000-0000-4000-8000-000000000006",
+    "ApplUUID": "a0000000-0000-4000-8000-000000000004",
+    "RoundNo": 1,
+    "daysAgo": 6,
+    "InterviewTime": "15:00:00",
+    "InterviewType": "P",
+    "Interviewer": "Erika Mustermann",
+    "Result": "N"
+  }
+]

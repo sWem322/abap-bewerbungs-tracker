@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI annotations, will move to the CDS metadata extensions ZYM_C_* -->
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="/sap/opu/odata4/sap/zym_ui_bewerbung_o4/srvd/sap/zym_ui_bewerbung/0001/$metadata">
+    <edmx:Include Namespace="com.sap.gateway.srvd.zym_ui_bewerbung.v0001" Alias="SAP__self"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="local" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotations Target="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType">
+        <Annotation Term="UI.HeaderInfo">
+          <Record>
+            <PropertyValue Property="TypeName" String="Bewerbung"/>
+            <PropertyValue Property="TypeNamePlural" String="Bewerbungen"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PositionTitle"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="CompanyName"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>Status</PropertyPath>
+            <PropertyPath>CompanyUUID</PropertyPath>
+            <PropertyPath>Source</PropertyPath>
+            <PropertyPath>WorkModel</PropertyPath>
+            <PropertyPath>SubmittedOn</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ApplId"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="CompanyName"/>
+                <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PositionTitle"/>
+                <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Location"/>
+                <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Status"/>
+                <PropertyValue Property="Criticality" Path="StatusCriticality"/>
+                <PropertyValue Property="CriticalityRepresentation" EnumMember="UI.CriticalityRepresentationType/WithoutIcon"/>
+                <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SubmittedOn"/>
+                <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="DaysSinceSubmitted"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="FollowUpOn"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Bewerben"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.submit(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Absagen"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.reject(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Nicht weiterverfolgen"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.withdraw(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="SubmittedOn"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Bewerben"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.submit(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Einladen"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.invite(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Angebot"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.offer(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Absagen"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.reject(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+              <Record Type="UI.DataFieldForAction">
+                <PropertyValue Property="Label" String="Nicht weiterverfolgen"/>
+                <PropertyValue Property="Action" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.withdraw(com.sap.gateway.srvd.zym_ui_bewerbung.v0001.ApplicationType)"/>
+              </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="Status">
+          <Record>
+            <PropertyValue Property="Title" String="Status"/>
+            <PropertyValue Property="Value" Path="Status"/>
+            <PropertyValue Property="Criticality" Path="StatusCriticality"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="Days">
+          <Record>
+            <PropertyValue Property="Title" String="Tage seit Bewerbung"/>
+            <PropertyValue Property="Value" Path="DaysSinceSubmitted"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.DataPoint" Qualifier="Number">
+          <Record>
+            <PropertyValue Property="Title" String="Nr."/>
+            <PropertyValue Property="Value" Path="ApplId"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="HeaderStatus"/>
+                <PropertyValue Property="Label" String="Status"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#Status"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="HeaderDays"/>
+                <PropertyValue Property="Label" String="Tage seit Bewerbung"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#Days"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="HeaderNumber"/>
+                <PropertyValue Property="Label" String="Nr."/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#Number"/>
+              </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="General"/>
+                <PropertyValue Property="Label" String="Allgemein"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#General"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="Salary"/>
+                <PropertyValue Property="Label" String="Gehalt"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Salary"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="Contact"/>
+                <PropertyValue Property="Label" String="Kontakt"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Contact"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="Interviews"/>
+                <PropertyValue Property="Label" String="Gespräche"/>
+                <PropertyValue Property="Target" AnnotationPath="_Interview/@UI.LineItem"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="Notes"/>
+                <PropertyValue Property="Label" String="Notizen"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Notes"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="Admin"/>
+                <PropertyValue Property="Label" String="Verwaltung"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Admin"/>
+              </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="General">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="CompanyUUID"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PositionTitle"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Location"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="WorkModel"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Source"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SourceText"/>
+              </Record>
+              <Record Type="UI.DataFieldWithUrl">
+                <PropertyValue Property="Value" Path="JobUrl"/>
+                <PropertyValue Property="Url" Path="JobUrl"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SubmittedOn"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="FollowUpOn"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Salary">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SalaryExpectation"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="SalaryInfo"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Contact">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ContactPerson"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ContactEmail"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ContactPhone"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Notes">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Notes"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Admin">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="LocalCreatedBy"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="LocalCreatedAt"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="LocalLastChangedBy"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="LocalLastChangedAt"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.InterviewType">
+        <Annotation Term="UI.HeaderInfo">
+          <Record>
+            <PropertyValue Property="TypeName" String="Gespräch"/>
+            <PropertyValue Property="TypeNamePlural" String="Gespräche"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewType"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewDate"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="RoundNo"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewDate"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewTime"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewType"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Interviewer"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Result"/>
+                <PropertyValue Property="Criticality" Path="ResultCriticality"/>
+                <PropertyValue Property="CriticalityRepresentation" EnumMember="UI.CriticalityRepresentationType/WithoutIcon"/>
+              </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.PresentationVariant">
+          <Record>
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="RoundNo"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="General"/>
+                <PropertyValue Property="Label" String="Allgemein"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#General"/>
+              </Record>
+              <Record Type="UI.ReferenceFacet">
+                <PropertyValue Property="ID" String="Notes"/>
+                <PropertyValue Property="Label" String="Notizen"/>
+                <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Notes"/>
+              </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="General">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="RoundNo"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewDate"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewTime"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="InterviewType"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Interviewer"/>
+              </Record>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Result"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Notes">
+          <Record>
+            <PropertyValue Property="Data">
+              <Collection>
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Notes"/>
+              </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

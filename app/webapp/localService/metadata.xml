@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stand-in for the metadata that the RAP service ZYM_UI_BEWERBUNG will generate -->
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Core.xml">
+    <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Capabilities.xml">
+    <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Measures.xml">
+    <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Communication.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="SAP__communication"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="com.sap.gateway.srvd.zym_ui_bewerbung.v0001" Alias="SAP__self" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <EntityType Name="ApplicationType">
+        <Key>
+          <PropertyRef Name="ApplUUID"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="ApplUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="ApplId" Type="Edm.String" MaxLength="8"/>
+        <Property Name="CompanyUUID" Type="Edm.Guid"/>
+        <Property Name="CompanyName" Type="Edm.String" MaxLength="80"/>
+        <Property Name="PositionTitle" Type="Edm.String" MaxLength="120"/>
+        <Property Name="JobUrl" Type="Edm.String" MaxLength="255"/>
+        <Property Name="Location" Type="Edm.String" MaxLength="120"/>
+        <Property Name="WorkModel" Type="Edm.String" MaxLength="1"/>
+        <Property Name="WorkModelText" Type="Edm.String" MaxLength="60"/>
+        <Property Name="Source" Type="Edm.String" MaxLength="2"/>
+        <Property Name="SourceName" Type="Edm.String" MaxLength="60"/>
+        <Property Name="SourceText" Type="Edm.String" MaxLength="120"/>
+        <Property Name="SalaryExpectation" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5"/>
+        <Property Name="SalaryInfo" Type="Edm.String" MaxLength="120"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="1"/>
+        <Property Name="StatusText" Type="Edm.String" MaxLength="60"/>
+        <Property Name="StatusCriticality" Type="Edm.Byte"/>
+        <Property Name="SubmittedOn" Type="Edm.Date"/>
+        <Property Name="DaysSinceSubmitted" Type="Edm.Int32"/>
+        <Property Name="FollowUpOn" Type="Edm.Date"/>
+        <Property Name="ContactPerson" Type="Edm.String" MaxLength="80"/>
+        <Property Name="ContactEmail" Type="Edm.String" MaxLength="120"/>
+        <Property Name="ContactPhone" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Notes" Type="Edm.String" MaxLength="1024"/>
+        <Property Name="LocalCreatedBy" Type="Edm.String" MaxLength="12"/>
+        <Property Name="LocalCreatedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LocalLastChangedBy" Type="Edm.String" MaxLength="12"/>
+        <Property Name="LocalLastChangedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="__OperationControl" Type="SAP__self.ApplicationOperationControl"/>
+        <Property Name="__EntityControl" Type="SAP__self.EntityControl"/>
+        <Property Name="__InterviewControl" Type="SAP__self.CreateControl"/>
+        <NavigationProperty Name="_Company" Type="SAP__self.CompanyType">
+          <ReferentialConstraint Property="CompanyUUID" ReferencedProperty="CompanyUUID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="_Interview" Type="Collection(SAP__self.InterviewType)" Partner="_Application">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="DraftAdministrativeData" Type="SAP__self.DraftAdministrativeDataType" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="SAP__self.ApplicationType"/>
+      </EntityType>
+      <EntityType Name="InterviewType">
+        <Key>
+          <PropertyRef Name="InterviewUUID"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <Property Name="InterviewUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="ApplUUID" Type="Edm.Guid"/>
+        <Property Name="RoundNo" Type="Edm.Byte"/>
+        <Property Name="InterviewDate" Type="Edm.Date"/>
+        <Property Name="InterviewTime" Type="Edm.TimeOfDay"/>
+        <Property Name="InterviewType" Type="Edm.String" MaxLength="1"/>
+        <Property Name="InterviewTypeText" Type="Edm.String" MaxLength="60"/>
+        <Property Name="Interviewer" Type="Edm.String" MaxLength="80"/>
+        <Property Name="Result" Type="Edm.String" MaxLength="1"/>
+        <Property Name="ResultText" Type="Edm.String" MaxLength="60"/>
+        <Property Name="ResultCriticality" Type="Edm.Byte"/>
+        <Property Name="Notes" Type="Edm.String" MaxLength="1024"/>
+        <NavigationProperty Name="_Application" Type="SAP__self.ApplicationType" Partner="_Interview">
+          <ReferentialConstraint Property="ApplUUID" ReferencedProperty="ApplUUID"/>
+        </NavigationProperty>
+        <NavigationProperty Name="DraftAdministrativeData" Type="SAP__self.DraftAdministrativeDataType" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="SAP__self.InterviewType"/>
+      </EntityType>
+      <EntityType Name="CompanyType">
+        <Key>
+          <PropertyRef Name="CompanyUUID"/>
+        </Key>
+        <Property Name="CompanyUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="80"/>
+        <Property Name="City" Type="Edm.String" MaxLength="40"/>
+        <Property Name="Industry" Type="Edm.String" MaxLength="40"/>
+      </EntityType>
+      <EntityType Name="StatusVHType">
+        <Key>
+          <PropertyRef Name="Code"/>
+        </Key>
+        <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="60"/>
+      </EntityType>
+      <EntityType Name="SourceVHType">
+        <Key>
+          <PropertyRef Name="Code"/>
+        </Key>
+        <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="60"/>
+      </EntityType>
+      <EntityType Name="WorkModelVHType">
+        <Key>
+          <PropertyRef Name="Code"/>
+        </Key>
+        <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="60"/>
+      </EntityType>
+      <EntityType Name="InterviewTypeVHType">
+        <Key>
+          <PropertyRef Name="Code"/>
+        </Key>
+        <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="60"/>
+      </EntityType>
+      <EntityType Name="InterviewResultVHType">
+        <Key>
+          <PropertyRef Name="Code"/>
+        </Key>
+        <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="2"/>
+        <Property Name="Name" Type="Edm.String" MaxLength="60"/>
+      </EntityType>
+      <EntityType Name="DraftAdministrativeDataType">
+        <Key>
+          <PropertyRef Name="DraftUUID"/>
+        </Key>
+        <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="CreatedByUser" Type="Edm.String"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset"/>
+        <Property Name="LastChangedByUser" Type="Edm.String"/>
+        <Property Name="InProcessByUser" Type="Edm.String"/>
+        <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean"/>
+        <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean"/>
+        <Property Name="CreatedByUserDescription" Type="Edm.String"/>
+        <Property Name="LastChangedByUserDescription" Type="Edm.String"/>
+        <Property Name="InProcessByUserDescription" Type="Edm.String"/>
+      </EntityType>
+      <ComplexType Name="ApplicationOperationControl">
+        <Property Name="submit" Type="Edm.Boolean"/>
+        <Property Name="invite" Type="Edm.Boolean"/>
+        <Property Name="offer" Type="Edm.Boolean"/>
+        <Property Name="reject" Type="Edm.Boolean"/>
+        <Property Name="withdraw" Type="Edm.Boolean"/>
+        <Property Name="Edit" Type="Edm.Boolean"/>
+      </ComplexType>
+      <ComplexType Name="EntityControl">
+        <Property Name="Updatable" Type="Edm.Boolean"/>
+        <Property Name="Deletable" Type="Edm.Boolean"/>
+      </ComplexType>
+      <ComplexType Name="CreateControl">
+        <Property Name="Insertable" Type="Edm.Boolean"/>
+      </ComplexType>
+      <Action Name="submit" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <Parameter Name="SubmittedOn" Type="Edm.Date"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="invite" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <Parameter Name="InterviewDate" Type="Edm.Date" Nullable="false"/>
+        <Parameter Name="InterviewTime" Type="Edm.TimeOfDay"/>
+        <Parameter Name="InterviewType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+        <Parameter Name="Interviewer" Type="Edm.String" MaxLength="80"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="offer" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="reject" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="withdraw" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="Edit" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="Activate" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="Discard" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="Resume" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <Action Name="Prepare" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.ApplicationType" Nullable="false"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="SAP__self.ApplicationType" Nullable="false"/>
+      </Action>
+      <EntityContainer Name="Container">
+        <EntitySet Name="Application" EntityType="SAP__self.ApplicationType">
+          <NavigationPropertyBinding Path="_Company" Target="Company"/>
+          <NavigationPropertyBinding Path="_Interview" Target="Interview"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Application"/>
+        </EntitySet>
+        <EntitySet Name="Interview" EntityType="SAP__self.InterviewType">
+          <NavigationPropertyBinding Path="_Application" Target="Application"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="Interview"/>
+        </EntitySet>
+        <EntitySet Name="Company" EntityType="SAP__self.CompanyType"/>
+        <EntitySet Name="StatusVH" EntityType="SAP__self.StatusVHType"/>
+        <EntitySet Name="SourceVH" EntityType="SAP__self.SourceVHType"/>
+        <EntitySet Name="WorkModelVH" EntityType="SAP__self.WorkModelVHType"/>
+        <EntitySet Name="InterviewTypeVH" EntityType="SAP__self.InterviewTypeVHType"/>
+        <EntitySet Name="InterviewResultVH" EntityType="SAP__self.InterviewResultVHType"/>
+      </EntityContainer>
+      <Annotations Target="SAP__self.Container/Application">
+        <Annotation Term="SAP__common.DraftRoot">
+          <Record>
+            <PropertyValue Property="EditAction" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.Edit"/>
+            <PropertyValue Property="ActivationAction" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.Activate"/>
+            <PropertyValue Property="DiscardAction" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.Discard"/>
+            <PropertyValue Property="PreparationAction" String="com.sap.gateway.srvd.zym_ui_bewerbung.v0001.Prepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="SAP__capabilities.UpdateRestrictions">
+          <Record>
+            <PropertyValue Property="Updatable" Path="__EntityControl/Updatable"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="SAP__capabilities.DeleteRestrictions">
+          <Record>
+            <PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="SAP__capabilities.NavigationRestrictions">
+          <Record>
+            <PropertyValue Property="RestrictedProperties">
+              <Collection>
+                <Record>
+                  <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Interview"/>
+                  <PropertyValue Property="InsertRestrictions">
+                    <Record>
+                      <PropertyValue Property="Insertable" Path="__InterviewControl/Insertable"/>
+                    </Record>
+                  </PropertyValue>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="SAP__capabilities.SearchRestrictions">
+          <Record>
+            <PropertyValue Property="Searchable" Bool="true"/>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.Container/Interview">
+        <Annotation Term="SAP__common.DraftNode">
+          <Record/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType">
+        <Annotation Term="SAP__common.SemanticKey">
+          <Collection>
+            <PropertyPath>ApplId</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="SAP__common.SideEffects" Qualifier="Company">
+          <Record>
+            <PropertyValue Property="SourceProperties">
+              <Collection>
+                <PropertyPath>CompanyUUID</PropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>CompanyName</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/ApplUUID">
+        <Annotation Term="SAP__common.Label" String="UUID"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/IsActiveEntity">
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/HasActiveEntity">
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/HasDraftEntity">
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/IsActiveEntity">
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/HasActiveEntity">
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/HasDraftEntity">
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/ApplId">
+        <Annotation Term="SAP__common.Label" String="Nr."/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/CompanyUUID">
+        <Annotation Term="SAP__common.Label" String="Firma"/>
+        <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+        <Annotation Term="SAP__common.Text" Path="CompanyName">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="Label" String="Firmen"/>
+            <PropertyValue Property="CollectionPath" String="Company"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CompanyUUID"/>
+                  <PropertyValue Property="ValueListProperty" String="CompanyUUID"/>
+                </Record>
+                <Record Type="SAP__common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="City"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/CompanyName">
+        <Annotation Term="SAP__common.Label" String="Firma"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/PositionTitle">
+        <Annotation Term="SAP__common.Label" String="Stelle"/>
+        <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/JobUrl">
+        <Annotation Term="SAP__common.Label" String="Link zur Anzeige"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/Location">
+        <Annotation Term="SAP__common.Label" String="Ort"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/WorkModel">
+        <Annotation Term="SAP__common.Label" String="Arbeitsmodell"/>
+        <Annotation Term="SAP__common.Text" Path="WorkModelText">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="CollectionPath" String="WorkModelVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="WorkModel"/>
+                  <PropertyValue Property="ValueListProperty" String="Code"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/WorkModelText">
+        <Annotation Term="SAP__common.Label" String="Arbeitsmodell"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/Source">
+        <Annotation Term="SAP__common.Label" String="Quelle"/>
+        <Annotation Term="SAP__common.Text" Path="SourceName">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="CollectionPath" String="SourceVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Source"/>
+                  <PropertyValue Property="ValueListProperty" String="Code"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/SourceName">
+        <Annotation Term="SAP__common.Label" String="Quelle"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/SourceText">
+        <Annotation Term="SAP__common.Label" String="Bewerbungsweg"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/SalaryExpectation">
+        <Annotation Term="SAP__common.Label" String="Gehaltsvorstellung"/>
+        <Annotation Term="SAP__measures.ISOCurrency" Path="CurrencyCode"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/CurrencyCode">
+        <Annotation Term="SAP__common.Label" String="Währung"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/SalaryInfo">
+        <Annotation Term="SAP__common.Label" String="Gehalt laut Anzeige"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/Status">
+        <Annotation Term="SAP__common.Label" String="Status"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__common.Text" Path="StatusText">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="CollectionPath" String="StatusVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                  <PropertyValue Property="ValueListProperty" String="Code"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/StatusText">
+        <Annotation Term="SAP__common.Label" String="Status"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/StatusCriticality">
+        <Annotation Term="SAP__common.Label" String="Statusfarbe"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/SubmittedOn">
+        <Annotation Term="SAP__common.Label" String="Beworben am"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/DaysSinceSubmitted">
+        <Annotation Term="SAP__common.Label" String="Tage seit Bewerbung"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/FollowUpOn">
+        <Annotation Term="SAP__common.Label" String="Nachfassen am"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/ContactPerson">
+        <Annotation Term="SAP__common.Label" String="Ansprechpartner"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/ContactEmail">
+        <Annotation Term="SAP__common.Label" String="E-Mail"/>
+        <Annotation Term="SAP__communication.IsEmailAddress"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/ContactPhone">
+        <Annotation Term="SAP__common.Label" String="Telefon"/>
+        <Annotation Term="SAP__communication.IsPhoneNumber"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/Notes">
+        <Annotation Term="SAP__common.Label" String="Notizen"/>
+        <Annotation Term="SAP__UI.MultiLineText"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/LocalCreatedBy">
+        <Annotation Term="SAP__common.Label" String="Angelegt von"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/LocalCreatedAt">
+        <Annotation Term="SAP__common.Label" String="Angelegt am"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/LocalLastChangedBy">
+        <Annotation Term="SAP__common.Label" String="Geändert von"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.ApplicationType/LocalLastChangedAt">
+        <Annotation Term="SAP__common.Label" String="Geändert am"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/InterviewUUID">
+        <Annotation Term="SAP__common.Label" String="UUID"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/ApplUUID">
+        <Annotation Term="SAP__common.Label" String="Bewerbung"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/RoundNo">
+        <Annotation Term="SAP__common.Label" String="Runde"/>
+        <Annotation Term="SAP__core.Computed"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/InterviewDate">
+        <Annotation Term="SAP__common.Label" String="Datum"/>
+        <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/InterviewTime">
+        <Annotation Term="SAP__common.Label" String="Uhrzeit"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/InterviewType">
+        <Annotation Term="SAP__common.Label" String="Art"/>
+        <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+        <Annotation Term="SAP__common.Text" Path="InterviewTypeText">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="CollectionPath" String="InterviewTypeVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="InterviewType"/>
+                  <PropertyValue Property="ValueListProperty" String="Code"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/InterviewTypeText">
+        <Annotation Term="SAP__common.Label" String="Art"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/Interviewer">
+        <Annotation Term="SAP__common.Label" String="Gesprächspartner"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/Result">
+        <Annotation Term="SAP__common.Label" String="Ergebnis"/>
+        <Annotation Term="SAP__common.Text" Path="ResultText">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="CollectionPath" String="InterviewResultVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Result"/>
+                  <PropertyValue Property="ValueListProperty" String="Code"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/ResultText">
+        <Annotation Term="SAP__common.Label" String="Ergebnis"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/ResultCriticality">
+        <Annotation Term="SAP__common.Label" String="Ergebnisfarbe"/>
+        <Annotation Term="SAP__core.Computed"/>
+        <Annotation Term="SAP__UI.Hidden"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewType/Notes">
+        <Annotation Term="SAP__common.Label" String="Notizen"/>
+        <Annotation Term="SAP__UI.MultiLineText"/>
+      </Annotations>
+      <Annotations Target="SAP__self.CompanyType/CompanyUUID">
+        <Annotation Term="SAP__common.Label" String="Firma"/>
+        <Annotation Term="SAP__common.Text" Path="Name">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.CompanyType/Name">
+        <Annotation Term="SAP__common.Label" String="Name"/>
+      </Annotations>
+      <Annotations Target="SAP__self.CompanyType/City">
+        <Annotation Term="SAP__common.Label" String="Ort"/>
+      </Annotations>
+      <Annotations Target="SAP__self.CompanyType/Industry">
+        <Annotation Term="SAP__common.Label" String="Branche"/>
+      </Annotations>
+      <Annotations Target="SAP__self.StatusVHType/Code">
+        <Annotation Term="SAP__common.Label" String="Wert"/>
+        <Annotation Term="SAP__common.Text" Path="Name">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.StatusVHType/Name">
+        <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+      </Annotations>
+      <Annotations Target="SAP__self.SourceVHType/Code">
+        <Annotation Term="SAP__common.Label" String="Wert"/>
+        <Annotation Term="SAP__common.Text" Path="Name">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.SourceVHType/Name">
+        <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+      </Annotations>
+      <Annotations Target="SAP__self.WorkModelVHType/Code">
+        <Annotation Term="SAP__common.Label" String="Wert"/>
+        <Annotation Term="SAP__common.Text" Path="Name">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.WorkModelVHType/Name">
+        <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewTypeVHType/Code">
+        <Annotation Term="SAP__common.Label" String="Wert"/>
+        <Annotation Term="SAP__common.Text" Path="Name">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewTypeVHType/Name">
+        <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewResultVHType/Code">
+        <Annotation Term="SAP__common.Label" String="Wert"/>
+        <Annotation Term="SAP__common.Text" Path="Name">
+          <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.InterviewResultVHType/Name">
+        <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+      </Annotations>
+      <Annotations Target="SAP__self.submit(SAP__self.ApplicationType)/SubmittedOn">
+        <Annotation Term="SAP__common.Label" String="Beworben am (leer = heute)"/>
+      </Annotations>
+      <Annotations Target="SAP__self.invite(SAP__self.ApplicationType)/InterviewDate">
+        <Annotation Term="SAP__common.Label" String="Datum"/>
+        <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+      </Annotations>
+      <Annotations Target="SAP__self.invite(SAP__self.ApplicationType)/InterviewTime">
+        <Annotation Term="SAP__common.Label" String="Uhrzeit"/>
+      </Annotations>
+      <Annotations Target="SAP__self.invite(SAP__self.ApplicationType)/InterviewType">
+        <Annotation Term="SAP__common.Label" String="Art"/>
+        <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+        <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+        <Annotation Term="SAP__common.ValueList">
+          <Record>
+            <PropertyValue Property="CollectionPath" String="InterviewTypeVH"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="SAP__common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="InterviewType"/>
+                  <PropertyValue Property="ValueListProperty" String="Code"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.invite(SAP__self.ApplicationType)/Interviewer">
+        <Annotation Term="SAP__common.Label" String="Gesprächspartner"/>
+      </Annotations>
+      <Annotations Target="SAP__self.submit(SAP__self.ApplicationType)">
+        <Annotation Term="SAP__common.Label" String="Bewerben"/>
+        <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/submit"/>
+        <Annotation Term="SAP__common.SideEffects">
+          <Record>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it/*</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.invite(SAP__self.ApplicationType)">
+        <Annotation Term="SAP__common.Label" String="Einladen"/>
+        <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/invite"/>
+        <Annotation Term="SAP__common.SideEffects">
+          <Record>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it/*</String>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetEntities">
+              <Collection>
+                <NavigationPropertyPath>_it/_Interview</NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.offer(SAP__self.ApplicationType)">
+        <Annotation Term="SAP__common.Label" String="Angebot"/>
+        <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/offer"/>
+        <Annotation Term="SAP__common.SideEffects">
+          <Record>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it/*</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.reject(SAP__self.ApplicationType)">
+        <Annotation Term="SAP__common.Label" String="Absagen"/>
+        <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/reject"/>
+        <Annotation Term="SAP__common.SideEffects">
+          <Record>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it/*</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.withdraw(SAP__self.ApplicationType)">
+        <Annotation Term="SAP__common.Label" String="Nicht weiterverfolgen"/>
+        <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/withdraw"/>
+        <Annotation Term="SAP__common.SideEffects">
+          <Record>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>_it/*</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.Edit(SAP__self.ApplicationType)">
+        <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/Edit"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

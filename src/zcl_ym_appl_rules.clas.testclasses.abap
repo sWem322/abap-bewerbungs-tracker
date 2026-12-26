@@ -40,6 +40,10 @@ CLASS ltcl_appl_rules DEFINITION FINAL FOR TESTING
     METHODS submitted_in_past FOR TESTING.
     METHODS submitted_in_future FOR TESTING.
 
+    METHODS interview_complete FOR TESTING.
+    METHODS interview_date_missing FOR TESTING.
+    METHODS interview_type_missing FOR TESTING.
+
     METHODS interview_today FOR TESTING.
     METHODS interview_in_past_warns FOR TESTING.
     METHODS interview_before_application FOR TESTING.
@@ -179,6 +183,23 @@ CLASS ltcl_appl_rules IMPLEMENTATION.
                                                         today        = today )
                     number   = '014'
                     value    = `11.03.2026` ).
+  ENDMETHOD.
+
+  METHOD interview_complete.
+    cl_abap_unit_assert=>assert_initial( cut->check_interview_complete( interview_date = today
+                                                                        interview_type = 'V' ) ).
+  ENDMETHOD.
+
+  METHOD interview_date_missing.
+    assert_finding( findings = cut->check_interview_complete( interview_date = no_date
+                                                              interview_type = 'V' )
+                    number   = '015' ).
+  ENDMETHOD.
+
+  METHOD interview_type_missing.
+    assert_finding( findings = cut->check_interview_complete( interview_date = today
+                                                              interview_type = '' )
+                    number   = '015' ).
   ENDMETHOD.
 
   METHOD interview_today.

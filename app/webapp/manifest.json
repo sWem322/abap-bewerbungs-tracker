@@ -1,0 +1,194 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "ym.bewerbung",
+    "type": "application",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [
+        ""
+      ],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "0.2.0"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "localService/annotation.xml",
+        "settings": {
+          "localUri": "localService/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zym_ui_bewerbung_o4/srvd/sap/zym_ui_bewerbung/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ym.bewerbung.i18n.i18n",
+          "supportedLocales": [
+            ""
+          ],
+          "fallbackLocale": ""
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ApplicationList",
+          "target": "ApplicationList"
+        },
+        {
+          "pattern": "Application({key}):?query:",
+          "name": "ApplicationPage",
+          "target": "ApplicationPage"
+        },
+        {
+          "pattern": "Application({key})/_Interview({key2}):?query:",
+          "name": "InterviewPage",
+          "target": "InterviewPage"
+        }
+      ],
+      "targets": {
+        "ApplicationList": {
+          "type": "Component",
+          "id": "ApplicationList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Application",
+              "variantManagement": "None",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Application": {
+                  "detail": {
+                    "route": "ApplicationPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "Multi"
+                  },
+                  "columns": {
+                    "DataField::ApplId": {
+                      "width": "6rem"
+                    },
+                    "DataField::CompanyName": {
+                      "width": "14rem"
+                    },
+                    "DataField::PositionTitle": {
+                      "width": "17rem"
+                    },
+                    "DataField::Location": {
+                      "width": "8rem"
+                    },
+                    "DataField::Status": {
+                      "width": "10rem"
+                    },
+                    "DataField::SubmittedOn": {
+                      "width": "8rem"
+                    },
+                    "DataField::DaysSinceSubmitted": {
+                      "width": "11rem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ApplicationPage": {
+          "type": "Component",
+          "id": "ApplicationPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Application",
+              "editableHeaderContent": false,
+              "navigation": {
+                "_Interview": {
+                  "detail": {
+                    "route": "InterviewPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "_Interview/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "creationMode": {
+                      "name": "NewPage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "InterviewPage": {
+          "type": "Component",
+          "id": "InterviewPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Application/_Interview",
+              "editableHeaderContent": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

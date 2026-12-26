@@ -92,6 +92,12 @@
      <MSGNR>014</MSGNR>
      <TEXT>Das Bewerbungsdatum &amp;1 darf nicht in der Zukunft liegen.</TEXT>
     </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Bitte Datum und Art des Gesprächs angeben.</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>

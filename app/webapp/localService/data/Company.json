@@ -1,0 +1,62 @@
+[
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000001",
+    "Name": "Musterwerk Systeme GmbH",
+    "City": "Düsseldorf",
+    "Industry": "IT-Beratung"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000002",
+    "Name": "Fiktiva Consulting AG",
+    "City": "Köln",
+    "Industry": "SAP-Beratung"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000003",
+    "Name": "Demologix GmbH",
+    "City": "Essen",
+    "Industry": "Logistik"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000004",
+    "Name": "Testfeld Energie GmbH",
+    "City": "Dortmund",
+    "Industry": "Energie"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000005",
+    "Name": "Modellstadt Digital GmbH",
+    "City": "Bochum",
+    "Industry": "Öffentlicher Sektor"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000006",
+    "Name": "Beispielhaus IT GmbH",
+    "City": "Neuss",
+    "Industry": "Software"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000007",
+    "Name": "Phantasia Handel SE",
+    "City": "Wuppertal",
+    "Industry": "Handel"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000008",
+    "Name": "Platzhalter Medizintechnik GmbH",
+    "City": "Münster",
+    "Industry": "Medizintechnik"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000009",
+    "Name": "Irgendwo Versicherung AG",
+    "City": "Düsseldorf",
+    "Industry": "Versicherung"
+  },
+  {
+    "CompanyUUID": "c0000000-0000-4000-8000-000000000010",
+    "Name": "Erfunden & Partner mbB",
+    "City": "Duisburg",
+    "Industry": "Personalberatung"
+  }
+]

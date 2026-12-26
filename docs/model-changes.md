@@ -36,12 +36,21 @@ New: status `W` and action `withdraw`. `O`, `R` and `W` are final.
 | --- | --- |
 | 011 | shortened, because a T100 text has at most 73 characters |
 | 014 | new: application date must not be in the future |
+| 015 | new: date and type of an interview are mandatory. `field ( mandatory )` only marks the fields on the screen |
 
 ## Architecture
 
 The input checks are in `ZCL_YM_APPL_RULES` instead of the behavior pool.
 The class needs no database, so its tests run without an SAP system.
 Checks that need the database (company exists, unique company name) belong to the RAP layer.
+
+## Fiori prototype on mock data
+
+`npm start` runs the Fiori elements app with a local mock service instead of an SAP system.
+Status rules, input checks and message texts come from the transpiled ABAP classes in `/src`.
+Everything else that RAP would do (draft, numbering, feature control, storage) is simulated in `/app`.
+All companies, contacts and applications are fictional. Changes are lost when the server stops.
+The page for companies from the specification is not part of the prototype.
 
 ## Verification status
 

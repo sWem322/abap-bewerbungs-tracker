@@ -9,6 +9,7 @@ CLASS zcl_ym_appl_rules DEFINITION
   PUBLIC SECTION.
     TYPES ty_amount TYPE p LENGTH 8 DECIMALS 2.
     TYPES ty_currency TYPE c LENGTH 5.
+    TYPES ty_interview_type TYPE c LENGTH 1.
     TYPES ty_interview_result TYPE c LENGTH 1.
     TYPES tt_interview_results TYPE STANDARD TABLE OF ty_interview_result WITH EMPTY KEY.
 
@@ -23,14 +24,15 @@ CLASS zcl_ym_appl_rules DEFINITION
 
     CONSTANTS:
       BEGIN OF message,
-        position_missing    TYPE symsgno VALUE '003',
-        salary_invalid      TYPE symsgno VALUE '004',
-        email_invalid       TYPE symsgno VALUE '005',
-        offer_too_early     TYPE symsgno VALUE '006',
-        job_url_invalid     TYPE symsgno VALUE '007',
-        interview_in_past   TYPE symsgno VALUE '008',
-        interview_too_early TYPE symsgno VALUE '009',
-        submitted_in_future TYPE symsgno VALUE '014',
+        position_missing     TYPE symsgno VALUE '003',
+        salary_invalid       TYPE symsgno VALUE '004',
+        email_invalid        TYPE symsgno VALUE '005',
+        offer_too_early      TYPE symsgno VALUE '006',
+        job_url_invalid      TYPE symsgno VALUE '007',
+        interview_in_past    TYPE symsgno VALUE '008',
+        interview_too_early  TYPE symsgno VALUE '009',
+        submitted_in_future  TYPE symsgno VALUE '014',
+        interview_incomplete TYPE symsgno VALUE '015',
       END OF message.
 
     CONSTANTS:
@@ -90,6 +92,14 @@ CLASS zcl_ym_appl_rules DEFINITION
         today         TYPE d
       RETURNING
         VALUE(result) TYPE tt_findings.
+
+    "! Date and type of an interview are mandatory.
+    METHODS check_interview_complete
+      IMPORTING
+        interview_date TYPE d
+        interview_type TYPE ty_interview_type
+      RETURNING
+        VALUE(result)  TYPE tt_findings.
 
     "! Error if the interview is before the application, warning if it is in the past.
     METHODS check_interview_date
@@ -175,6 +185,14 @@ CLASS zcl_ym_appl_rules IMPLEMENTATION.
       result = VALUE #( ( number   = message-submitted_in_future
                           severity = severity-error
                           value    = format_date( submitted_on ) ) ).
+    ENDIF.
+  ENDMETHOD.
+
+
+  METHOD check_interview_complete.
+    IF interview_date IS INITIAL OR interview_type IS INITIAL.
+      result = VALUE #( ( number   = message-interview_incomplete
+                          severity = severity-error ) ).
     ENDIF.
   ENDMETHOD.
 
