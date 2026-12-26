@@ -2,7 +2,7 @@
   "name": "abap-bewerbungs-tracker",
   "version": "0.1.0",
   "private": true,
-  "description": "Job application tracker: ABAP core with unit tests that run on Node.js",
+  "description": "Job application tracker: ABAP business rules with unit tests and a Fiori elements prototype on mock data",
   "license": "MIT",
   "scripts": {
     "lint": "abaplint",
