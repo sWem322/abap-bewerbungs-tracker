@@ -1,0 +1,9 @@
+node_modules/
+output/
+deps/
+
+# Real application data must never end up in this repository
+*.xlsx
+*.xls
+*.csv
+/private/

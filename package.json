@@ -1,0 +1,18 @@
+{
+  "name": "abap-bewerbungs-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Job application tracker: ABAP core with unit tests that run on Node.js",
+  "license": "MIT",
+  "scripts": {
+    "lint": "abaplint",
+    "build": "abap_transpile",
+    "unit": "npm run build && node output/index.mjs",
+    "test": "npm run lint && npm run unit"
+  },
+  "devDependencies": {
+    "@abaplint/cli": "2.120.154",
+    "@abaplint/runtime": "2.15.6",
+    "@abaplint/transpiler-cli": "2.15.6"
+  }
+}

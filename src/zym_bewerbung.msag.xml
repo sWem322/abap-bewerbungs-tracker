@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZYM_BEWERBUNG</ARBGB>
+    <MASTERLANG>D</MASTERLANG>
+    <STEXT>Bewerbungs-Tracker: Meldungen</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Aktion &amp;1 ist im Status &amp;2 nicht erlaubt.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Bitte eine gültige Firma auswählen.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Bitte eine Stellenbezeichnung eingeben.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Die Gehaltsvorstellung muss positiv sein und eine Währung haben.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Die E-Mail-Adresse &amp;1 ist ungültig.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Ein Angebot ist erst nach einem positiven Gespräch möglich.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Der Link muss mit http:// oder https:// beginnen.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Das Gesprächsdatum &amp;1 liegt in der Vergangenheit.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Das Gespräch kann nicht vor dem Bewerbungsdatum &amp;1 liegen.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Die Firma &amp;1 ist bereits angelegt.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Firma &amp;1 wird in Bewerbungen verwendet und kann nicht gelöscht werden.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Keine Berechtigung für diese Bewerbung.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Bewerbung &amp;1 wurde eingereicht.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>D</SPRSL>
+     <ARBGB>ZYM_BEWERBUNG</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Das Bewerbungsdatum &amp;1 darf nicht in der Zukunft liegen.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>
