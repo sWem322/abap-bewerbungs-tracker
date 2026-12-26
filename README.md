@@ -79,7 +79,7 @@ In einem SAP-System soll ein RAP-Business-Objekt den Mock-Service ablösen und d
 | `app/webapp` | Fiori-elements-App, Metadaten, Annotationen und Beispieldaten |
 | `app/server` | Verbindung zwischen Mock-Service und ABAP-Klassen |
 | `app/test` | Tests des Service |
-| `docs` | Screenshots und [Änderungen an der Spezifikation](docs/model-changes.md) (englisch) |
+| `docs` | Screenshots |
 
 ## Fachliche Regeln
 
